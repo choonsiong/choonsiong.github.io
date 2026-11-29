@@ -1,7 +1,7 @@
 {
   "login": "choonsiong",
   "repos": 117,
-  "total": 44419410,
+  "total": 44424579,
   "languages": [
     {
       "name": "Java",
@@ -12,7 +12,7 @@
     {
       "name": "Go",
       "color": "#00ADD8",
-      "bytes": 6409719,
+      "bytes": 6409783,
       "repos": 52
     },
     {
@@ -54,7 +54,7 @@
     {
       "name": "Swift",
       "color": "#F05138",
-      "bytes": 1328830,
+      "bytes": 1333173,
       "repos": 6
     },
     {
@@ -94,16 +94,16 @@
       "repos": 7
     },
     {
+      "name": "Makefile",
+      "color": "#427819",
+      "bytes": 74419,
+      "repos": 43
+    },
+    {
       "name": "HCL",
       "color": "#844FBA",
       "bytes": 73769,
       "repos": 1
-    },
-    {
-      "name": "Makefile",
-      "color": "#427819",
-      "bytes": 73657,
-      "repos": 43
     },
     {
       "name": "Vim Script",
