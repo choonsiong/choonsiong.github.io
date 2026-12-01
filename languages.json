@@ -1,7 +1,7 @@
 {
   "login": "choonsiong",
   "repos": 117,
-  "total": 44435931,
+  "total": 44453887,
   "languages": [
     {
       "name": "Java",
@@ -64,16 +64,16 @@
       "repos": 39
     },
     {
+      "name": "Shell",
+      "color": "#89e051",
+      "bytes": 664686,
+      "repos": 39
+    },
+    {
       "name": "Go Template",
       "color": "#00ADD8",
       "bytes": 655910,
       "repos": 5
-    },
-    {
-      "name": "Shell",
-      "color": "#89e051",
-      "bytes": 646730,
-      "repos": 39
     },
     {
       "name": "PLpgSQL",
