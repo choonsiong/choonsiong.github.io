@@ -1,7 +1,7 @@
 {
   "login": "choonsiong",
-  "repos": 117,
-  "total": 44491098,
+  "repos": 118,
+  "total": 44659643,
   "languages": [
     {
       "name": "Java",
@@ -18,14 +18,14 @@
     {
       "name": "HTML",
       "color": "#e34c26",
-      "bytes": 6403296,
-      "repos": 50
+      "bytes": 6422735,
+      "repos": 51
     },
     {
       "name": "Python",
       "color": "#3572A5",
-      "bytes": 2617733,
-      "repos": 22
+      "bytes": 2627255,
+      "repos": 23
     },
     {
       "name": "TypeScript",
@@ -36,14 +36,20 @@
     {
       "name": "CSS",
       "color": "#663399",
-      "bytes": 2370147,
-      "repos": 37
+      "bytes": 2405457,
+      "repos": 38
     },
     {
       "name": "Vue",
       "color": "#41b883",
       "bytes": 2196665,
       "repos": 8
+    },
+    {
+      "name": "JavaScript",
+      "color": "#f1e05a",
+      "bytes": 1417279,
+      "repos": 40
     },
     {
       "name": "Jinja",
@@ -58,16 +64,10 @@
       "repos": 6
     },
     {
-      "name": "JavaScript",
-      "color": "#f1e05a",
-      "bytes": 1318339,
-      "repos": 39
-    },
-    {
       "name": "Shell",
       "color": "#89e051",
-      "bytes": 664686,
-      "repos": 39
+      "bytes": 670020,
+      "repos": 40
     },
     {
       "name": "Go Template",
