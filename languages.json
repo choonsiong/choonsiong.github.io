@@ -1,7 +1,7 @@
 {
   "login": "choonsiong",
   "repos": 118,
-  "total": 44659643,
+  "total": 44698308,
   "languages": [
     {
       "name": "Java",
@@ -12,7 +12,7 @@
     {
       "name": "Go",
       "color": "#00ADD8",
-      "bytes": 6435318,
+      "bytes": 6458898,
       "repos": 52
     },
     {
@@ -30,7 +30,7 @@
     {
       "name": "TypeScript",
       "color": "#3178c6",
-      "bytes": 2612536,
+      "bytes": 2614710,
       "repos": 17
     },
     {
@@ -42,7 +42,7 @@
     {
       "name": "Vue",
       "color": "#41b883",
-      "bytes": 2196665,
+      "bytes": 2209576,
       "repos": 8
     },
     {
