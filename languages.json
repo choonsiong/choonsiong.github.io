@@ -1,7 +1,7 @@
 {
   "login": "choonsiong",
   "repos": 118,
-  "total": 44698308,
+  "total": 44732601,
   "languages": [
     {
       "name": "Java",
@@ -12,13 +12,13 @@
     {
       "name": "Go",
       "color": "#00ADD8",
-      "bytes": 6458898,
+      "bytes": 6490435,
       "repos": 52
     },
     {
       "name": "HTML",
       "color": "#e34c26",
-      "bytes": 6422735,
+      "bytes": 6422878,
       "repos": 51
     },
     {
@@ -30,7 +30,7 @@
     {
       "name": "TypeScript",
       "color": "#3178c6",
-      "bytes": 2614710,
+      "bytes": 2615905,
       "repos": 17
     },
     {
@@ -42,7 +42,7 @@
     {
       "name": "Vue",
       "color": "#41b883",
-      "bytes": 2209576,
+      "bytes": 2210438,
       "repos": 8
     },
     {
@@ -66,7 +66,7 @@
     {
       "name": "Shell",
       "color": "#89e051",
-      "bytes": 670020,
+      "bytes": 670409,
       "repos": 40
     },
     {
@@ -96,7 +96,7 @@
     {
       "name": "Makefile",
       "color": "#427819",
-      "bytes": 74419,
+      "bytes": 74586,
       "repos": 43
     },
     {
