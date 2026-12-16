@@ -1,7 +1,7 @@
 {
   "login": "choonsiong",
   "repos": 118,
-  "total": 44732601,
+  "total": 44733433,
   "languages": [
     {
       "name": "Java",
@@ -42,7 +42,7 @@
     {
       "name": "Vue",
       "color": "#41b883",
-      "bytes": 2210438,
+      "bytes": 2211270,
       "repos": 8
     },
     {
