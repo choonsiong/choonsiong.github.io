@@ -1,7 +1,7 @@
 {
   "login": "choonsiong",
   "repos": 118,
-  "total": 44733433,
+  "total": 44733792,
   "languages": [
     {
       "name": "Java",
@@ -18,7 +18,7 @@
     {
       "name": "HTML",
       "color": "#e34c26",
-      "bytes": 6422878,
+      "bytes": 6423122,
       "repos": 51
     },
     {
@@ -36,7 +36,7 @@
     {
       "name": "CSS",
       "color": "#663399",
-      "bytes": 2405457,
+      "bytes": 2405572,
       "repos": 38
     },
     {
