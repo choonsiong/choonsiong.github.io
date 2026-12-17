@@ -1,4 +1,5 @@
 .claude/
 claude-export/
+private/
 contributions.json
 languages.json
