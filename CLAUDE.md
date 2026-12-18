@@ -124,8 +124,11 @@ expiry date. Keep it in the `data` environment, not as a repository secret:
 the job runs in that environment, which admits runs from `main` only, and
 only the two fetch steps see the token. The workflow prefers it when
 present. It also covers the calendar if GitHub ever refuses the default
-token for that. If the Stack section falls back to public repositories
-only, the token has probably expired.
+token for that. If the token expires or is revoked, the fetch steps fail
+and the job stops before committing, so the page keeps the last data it
+had: look for a failed Data run in the Actions tab (GitHub also emails
+before a token expires). Only a missing secret makes the totals fall back
+to public repositories.
 
 Rulesets stop the `data` branch from being deleted or force-pushed and the
 `v*` tags from being deleted or moved; the workflow's push is a fast-forward,
