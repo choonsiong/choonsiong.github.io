@@ -54,11 +54,12 @@ so refreshing them touches neither `main` nor the releases. If a file can't
 be loaded, its section shows a link to GitHub instead.
 
 The workflow's own token sees public repositories only. To count private
-ones as well, add a repository secret `DATA_TOKEN` holding a fine-grained
-personal access token with access to all repositories and just the
-Metadata permission (read, the minimum); the page publishes totals per
-language, never repository names. To produce the files locally with `gh`
-and `jq` installed: `.github/scripts/contributions.sh choonsiong` and
+ones as well, add a secret `DATA_TOKEN` to the repository's `data`
+environment, holding a fine-grained personal access token with access to
+all repositories, just the Metadata permission (read, the minimum) and an
+expiry date; only runs from `main` can read it there. The page publishes
+totals per language, never repository names. To produce the files locally
+with `gh` and `jq` installed: `.github/scripts/contributions.sh choonsiong` and
 `.github/scripts/languages.sh choonsiong` (both outputs are git-ignored,
 and the page served from localhost reads them before the published ones).
 

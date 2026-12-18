@@ -11,10 +11,13 @@
 #
 # The workflow's own token sees the public profile and public repositories,
 # so the language totals it produces cover public code only. To count
-# private repositories too, add a repository secret DATA_TOKEN holding a
-# fine-grained personal access token with access to all repositories and
-# only the Metadata permission (read, the minimum); it is used in
-# preference when present.
+# private repositories too, add a secret DATA_TOKEN to the `data`
+# environment (Settings → Environments), holding a fine-grained personal
+# access token with access to all repositories, only the Metadata
+# permission (read, the minimum) and an expiry date; it is used in
+# preference when present. Keep it in the environment, not as a repository
+# secret: the environment only admits runs from main, so a workflow on any
+# other branch can't read it. Only the two fetch steps see it.
 
 name: Data
 
@@ -31,17 +34,20 @@ jobs:
   update:
     runs-on: ubuntu-latest
     timeout-minutes: 5
+    environment: data
     permissions:
       contents: write # pushes the data branch
-    env:
-      GH_TOKEN: ${{ secrets.DATA_TOKEN || secrets.GITHUB_TOKEN }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
 
       - name: Fetch the contribution calendar
+        env:
+          GH_TOKEN: ${{ secrets.DATA_TOKEN || secrets.GITHUB_TOKEN }}
         run: .github/scripts/contributions.sh "$GITHUB_REPOSITORY_OWNER" "$RUNNER_TEMP/contributions.json"
 
       - name: Fetch the language totals
+        env:
+          GH_TOKEN: ${{ secrets.DATA_TOKEN || secrets.GITHUB_TOKEN }}
         run: .github/scripts/languages.sh "$GITHUB_REPOSITORY_OWNER" "$RUNNER_TEMP/languages.json"
 
       - name: Commit them to the data branch if they changed

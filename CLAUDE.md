@@ -94,11 +94,19 @@ browser can't fetch them. Instead:
 
 The workflow's own token sees the public profile and public repositories
 only, so by default the language totals cover public code. For the private
-repositories too, add a repository secret `DATA_TOKEN`: a fine-grained
-personal access token with access to all repositories and only the
-mandatory Metadata (read) permission, which is what language statistics
-need. The workflow prefers it when present. It also covers the calendar if
-GitHub ever refuses the default token for that.
+repositories too, the workflow uses a secret `DATA_TOKEN`: a fine-grained
+personal access token with access to all repositories, only the mandatory
+Metadata (read) permission, which is what language statistics need, and an
+expiry date. Keep it in the `data` environment, not as a repository secret:
+the job runs in that environment, which admits runs from `main` only, and
+only the two fetch steps see the token. The workflow prefers it when
+present. It also covers the calendar if GitHub ever refuses the default
+token for that. If the Stack section falls back to public repositories
+only, the token has probably expired.
+
+Rulesets stop the `data` branch from being deleted or force-pushed and the
+`v*` tags from being deleted or moved; the workflow's push is a fast-forward,
+so it needs no bypass.
 
 GitHub disables scheduled workflows in a public repository after 60 days
 without commits and emails the owner. If the Activity or Stack section goes
@@ -115,7 +123,18 @@ to `main` deploys. After each merge `main` is tagged `vX.Y.Z` (minor for a
 tag into a GitHub release with generated notes; it refuses tags not on
 `main`. A release is a record, not a deploy. `claude.yml` and
 `claude-code-review.yml` run Claude on `@claude` mentions and on pull
-requests.
+requests, only for the repository owner and only on issues and pull
+requests the owner opened, so nobody else's text reaches an agent that can
+push. Their `additional_permissions` block makes the action ask for a
+token without the app's permission to change workflows; keep it.
+
+Every action in `.github/workflows/` is pinned to a full commit SHA with its
+version in a comment, and the repository requires that. Dependabot
+(`.github/dependabot.yml`) proposes updates on `dependabot/…` branches,
+which are exempt from the branch-prefix rule like `claude/…` ones; judge
+the version bump by what they change. New workflows need a `permissions:`
+block: the default token is read-only. `.github/SECURITY.md` points
+reporters to GitHub's private vulnerability reporting.
 
 `claude-export/` holds exported chat transcripts and is git-ignored; nothing
 in it is used by the site.

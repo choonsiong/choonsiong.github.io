@@ -1,0 +1,19 @@
+# Proposes updates to the GitHub Actions the workflows use. They are pinned
+# to full commit SHAs with the version in a comment; Dependabot updates both.
+# The cooldown waits a week after a release before proposing it, so a
+# compromised release has time to be noticed and pulled first.
+#
+# Vendored files (vendor/three/, vendor/fonts/) are not covered: check for a
+# new three.js release by hand (see CLAUDE.md).
+
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7
+    groups:
+      actions:
+        patterns: ['*']
