@@ -9,8 +9,8 @@ The page lists each app with a short description and a link to where it runs:
 
 | App | Where | Source |
 |---|---|---|
-| HideIt | <https://app.choonsiong.com/hideit/> | [choonsiong/hideit](https://github.com/choonsiong/hideit) |
-| Flashcards | <https://app.choonsiong.com/flashcards/> | [choonsiong/flashcards](https://github.com/choonsiong/flashcards) |
+| HideIt | <https://app.choonsiong.com/hideit/> | private |
+| Flashcards | <https://app.choonsiong.com/flashcards/> | private |
 | Tasks | <https://tasks.choonsiong.com> | private |
 | Spending | <https://spending.choonsiong.com> | private |
 | Docs | <https://docs.choonsiong.com> | private |
@@ -31,11 +31,16 @@ Three files and no build step:
 - `index.html` holds the content. The app cards are plain `<article>` blocks
   in the `#apps` section; add, edit or remove them there.
 - `style.css` holds the layout and theme.
-- `main.js` draws the background scene and the Stack ring with three.js,
-  loaded as an ES module from jsDelivr through the import map in
-  `index.html`. Everything that is not 3D (nav, reveal-on-scroll, card glow,
-  the contribution calendar, the language list) runs even where WebGL is
+- `main.js` draws the background scene and the Stack ring with three.js.
+  Everything that is not 3D (nav, reveal-on-scroll, card glow, the
+  contribution calendar, the language list) runs even where WebGL is
   unavailable; there the ring gives way to a thin segmented bar.
+
+Everything the page loads comes from this site: three.js (from its npm
+package) and the Inter and Space Grotesk fonts are kept in `vendor/` rather
+than fetched from a CDN. A Content Security Policy in `index.html` holds the
+page to that, allowing only GitHub as a second host, for the data files
+below.
 
 ### The data branch
 
@@ -68,22 +73,25 @@ an email when it does. If the calendar or the languages stop refreshing,
 "Enable workflow" on the Data workflow in the Actions tab starts them
 again.
 
-`CNAME` sets the custom domain and `.nojekyll` stops GitHub Pages from
-running the files through Jekyll.
+`CNAME` and `.nojekyll` only matter if Pages is ever set back to deploying
+from the branch: the custom domain is set in the repository's Pages settings.
 
 ## Run it locally
 
 Any static file server works. ES modules don't load from `file://`, so open
-the page over HTTP:
+the page over HTTP. Bind it to loopback, so the rest of your network can't
+browse the checkout:
 
 ```bash
-python3 -m http.server 8000
+python3 -m http.server 8000 --bind 127.0.0.1
 # then open http://localhost:8000
 ```
 
 ## Deploying and releases
 
-Pushing to `main` deploys the site: GitHub Pages serves the repository as is.
+Pushing to `main` deploys the site: `.github/workflows/pages.yml` publishes
+the files `.github/scripts/site.sh` lists, and nothing else from the
+repository. A new file the page needs has to be added to that list.
 
 Changes reach `main` through pull requests. After each merge, `main` is
 tagged with the next version: minor (`v0.1.0` → `v0.2.0`) when a `feat/`

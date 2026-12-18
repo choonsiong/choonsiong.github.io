@@ -4,16 +4,27 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this is
 
-The landing page for app.choonsiong.com, served as-is from GitHub Pages
-(legacy branch mode, `main`, root). No build step, no package manager, no
-tests, no linter. `CNAME` sets the domain; `.nojekyll` keeps Pages from
-running Jekyll.
+The landing page for app.choonsiong.com, on GitHub Pages. No build step, no
+package manager, no tests, no linter. Every push to `main` runs
+`.github/workflows/pages.yml`, which publishes only the files
+`.github/scripts/site.sh` lists (`index.html`, `style.css`, `main.js`,
+`vendor/`): **a new file the page needs must be added to `FILES` there**, or
+it will be missing from the live site. Repository files such as this one are
+not published. The workflow does nothing unless the Pages source is "GitHub
+Actions" (Settings → Pages). The custom domain is set in those settings; `CNAME`
+and `.nojekyll` only matter if the source is set back to deploying from the
+branch.
 
 ## Commands
 
 ```bash
-# Run locally. ES modules don't load from file://, so serve over HTTP.
-python3 -m http.server 8000      # then open http://localhost:8000
+# Run locally. ES modules don't load from file://, so serve over HTTP, and
+# bind to loopback: the default listens on every interface, which would
+# offer .git/ and the git-ignored folders to the local network.
+python3 -m http.server 8000 --bind 127.0.0.1   # then open http://localhost:8000
+
+# Preview exactly what the Pages workflow will publish.
+.github/scripts/site.sh /tmp/site && python3 -m http.server 8000 --bind 127.0.0.1 -d /tmp/site
 
 # Regenerate the data files locally (needs gh, authenticated, and jq). Both
 # are git-ignored; the workflow is what publishes them. Served from
@@ -30,13 +41,25 @@ changed, at desktop width and a phone width.
 
 ## Architecture
 
-Three source files, each with one job:
+Three source files, each with one job, plus vendored dependencies:
 
 - `index.html` is all the content. Sections are numbered in their `.kicker`
   (01 Apps, 02 Activity, 03 Stack, 04 About); insert a section and renumber
   the ones after it. App cards are plain `<article class="card">` blocks in
-  `#apps`. three.js is loaded from jsDelivr through the import map in
-  `<head>`; bump the version there and in the About `.stack` list together.
+  `#apps`. A `<meta>` Content Security Policy at the top of `<head>` lets the
+  page load scripts, styles and fonts from its own origin only and connect
+  only to itself and `raw.githubusercontent.com`. Anything new from another
+  origin (a CDN, an embed, an image host) must be added there or the
+  browser blocks it. Keep it strict and prefer vendoring over a new origin:
+  HideIt and Flashcards are served from this same origin.
+- `vendor/` holds third-party files served from this origin instead of a
+  CDN. `vendor/three/` is `three.module.js` and `three.core.js` from the npm
+  package (`main.js` imports the first, which imports the second). To
+  upgrade, take both from the npm tarball, check the tarball against the
+  registry's `dist.integrity`, and bump the About `.stack` list.
+  `vendor/fonts/` is Inter and Space Grotesk as Google Fonts serves them
+  (variable woff2, Latin and Latin Extended), declared at the top of
+  `style.css`, with their OFL licences.
 - `style.css` holds the theme as CSS custom properties in `:root` (`--accent`
   teal, `--accent-2` violet, `--bg`, `--line`, …). New UI should use those
   tokens, not new colours. `--lang-1` to `--lang-8` and `--lang-other` are
