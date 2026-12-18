@@ -1,6 +1,7 @@
 /*
  * app.choonsiong.com — landing page scene
- * three.js r187, loaded via the import map in index.html.
+ * three.js r187, served from this site (vendor/three/) rather than a CDN:
+ * the page's Content Security Policy allows scripts from this origin only.
  *
  * Scene: a slowly rotating wireframe icosahedron with a glassy core,
  * two orbiting rings, and a soft particle field. The camera drifts with
@@ -10,7 +11,7 @@
  * into one segment per language, drawn on its own canvas (mountStackRing,
  * at the bottom of this file).
  */
-import * as THREE from "three";
+import * as THREE from "./vendor/three/three.module.js";
 
 // ---------- Non-3D page behaviour (runs even if WebGL is unavailable) ----------
 const nav = document.querySelector(".nav");
@@ -39,7 +40,7 @@ if ("IntersectionObserver" in window) {
 }
 
 // Data files written daily by .github/workflows/data.yml to this repo's
-// `data` branch. Served locally (python3 -m http.server) the page tries
+// `data` branch. Served locally (python3 -m http.server --bind 127.0.0.1) the page tries
 // the git-ignored local copies first, so the scripts' output can be
 // previewed before the workflow publishes it.
 const DATA_BRANCH = "https://raw.githubusercontent.com/choonsiong/choonsiong.github.io/data";

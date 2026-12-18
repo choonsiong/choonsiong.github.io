@@ -1,0 +1,70 @@
+# Publishes the site to GitHub Pages on every push to main. Only the files
+# .github/scripts/site.sh lists are published, so repository files such as
+# CLAUDE.md and README.md are not served on app.choonsiong.com.
+#
+# It publishes only while the repository's Pages source is "GitHub Actions"
+# (Settings → Pages). If the source is ever set back to "Deploy from a
+# branch", GitHub's own build publishes the branch as is, and this workflow
+# stops after its first job.
+#
+# Actions are pinned to full commit SHAs; Dependabot proposes updates.
+
+name: Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    permissions:
+      pages: read
+    outputs:
+      source: ${{ steps.source.outputs.build_type }}
+    steps:
+      - name: Read the Pages source
+        id: source
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          build_type=$(gh api "repos/$GITHUB_REPOSITORY/pages" --jq .build_type)
+          echo "build_type=$build_type" >> "$GITHUB_OUTPUT"
+          if [ "$build_type" != workflow ]; then
+            echo "::notice::Pages deploys from a branch ($build_type), so this workflow publishes nothing"
+          fi
+
+  deploy:
+    needs: check
+    if: needs.check.outputs.source == 'workflow'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+
+      - name: Collect the files the site serves
+        run: .github/scripts/site.sh "$RUNNER_TEMP/site"
+
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        with:
+          path: ${{ runner.temp }}/site
+
+      - id: deploy
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
