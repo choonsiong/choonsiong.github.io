@@ -1,7 +1,7 @@
 {
   "login": "choonsiong",
   "repos": 118,
-  "total": 44751358,
+  "total": 44756303,
   "languages": [
     {
       "name": "Java",
@@ -66,7 +66,7 @@
     {
       "name": "Shell",
       "color": "#89e051",
-      "bytes": 670409,
+      "bytes": 674948,
       "repos": 40
     },
     {
@@ -96,7 +96,7 @@
     {
       "name": "Makefile",
       "color": "#427819",
-      "bytes": 74682,
+      "bytes": 75088,
       "repos": 43
     },
     {
