@@ -51,7 +51,7 @@ Three source files, each with one job, plus vendored dependencies:
   only to itself and `raw.githubusercontent.com`. Anything new from another
   origin (a CDN, an embed, an image host) must be added there or the
   browser blocks it. Keep it strict and prefer vendoring over a new origin:
-  HideIt and Flashcards are served from this same origin.
+  HideIt is served from this same origin.
 - `vendor/` holds third-party files served from this origin instead of a
   CDN. `vendor/three/` is `three.module.js` and `three.core.js` from the npm
   package (`main.js` imports the first, which imports the second). To
