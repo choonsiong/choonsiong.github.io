@@ -1,8 +1,7 @@
 # Security
 
-If you find a security problem in app.choonsiong.com, or in HideIt or
-Flashcards, which are served from the same origin, please report it
-privately through
+If you find a security problem in app.choonsiong.com, or in HideIt, which
+is served from the same origin, please report it privately through
 [GitHub's private vulnerability reporting](https://github.com/choonsiong/choonsiong.github.io/security/advisories/new)
 rather than in a public issue.
 
