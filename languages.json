@@ -1,7 +1,7 @@
 {
   "login": "choonsiong",
   "repos": 118,
-  "total": 44756303,
+  "total": 44916771,
   "languages": [
     {
       "name": "Java",
@@ -12,13 +12,13 @@
     {
       "name": "Go",
       "color": "#00ADD8",
-      "bytes": 6490435,
-      "repos": 52
+      "bytes": 6619954,
+      "repos": 53
     },
     {
       "name": "HTML",
       "color": "#e34c26",
-      "bytes": 6424416,
+      "bytes": 6426987,
       "repos": 51
     },
     {
@@ -36,7 +36,7 @@
     {
       "name": "CSS",
       "color": "#663399",
-      "bytes": 2407641,
+      "bytes": 2407662,
       "repos": 38
     },
     {
@@ -48,7 +48,7 @@
     {
       "name": "JavaScript",
       "color": "#f1e05a",
-      "bytes": 1417413,
+      "bytes": 1424807,
       "repos": 40
     },
     {
@@ -66,8 +66,8 @@
     {
       "name": "Shell",
       "color": "#89e051",
-      "bytes": 674948,
-      "repos": 40
+      "bytes": 691490,
+      "repos": 41
     },
     {
       "name": "Go Template",
@@ -96,8 +96,8 @@
     {
       "name": "Makefile",
       "color": "#427819",
-      "bytes": 75088,
-      "repos": 43
+      "bytes": 79137,
+      "repos": 44
     },
     {
       "name": "HCL",
@@ -226,16 +226,16 @@
       "repos": 1
     },
     {
+      "name": "Awk",
+      "color": "#c30e9b",
+      "bytes": 1116,
+      "repos": 3
+    },
+    {
       "name": "SCSS",
       "color": "#c6538c",
       "bytes": 1082,
       "repos": 1
-    },
-    {
-      "name": "Awk",
-      "color": "#c30e9b",
-      "bytes": 744,
-      "repos": 2
     },
     {
       "name": "Pascal",
