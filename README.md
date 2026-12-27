@@ -14,13 +14,15 @@ The page lists each app with a short description and a link to where it runs:
 | Tasks | <https://tasks.choonsiong.com> | private |
 | Spending | <https://spending.choonsiong.com> | private |
 | Docs | <https://docs.choonsiong.com> | private |
+| Spentence | <https://spentence.choonsiong.com> | private |
 | MenuStats | <https://app.choonsiong.com/menustats/> | private |
 
 HideIt is a static site published to this same Pages host from its own
 repository, which is why it lives under `/hideit/`. MenuStats is a Mac app:
 its download page and the DMG itself are in `menustats/` here (see "The
-MenuStats page" below). The other four are self-hosted services and only link
-out from here.
+MenuStats page" below). Spentence is an iPhone app on the App Store, with a
+website of its own. The other four are self-hosted services. Those five only
+link out from here.
 
 Below the apps, an Activity section shows my GitHub contribution calendar
 for the last year, and a Stack section shows how much of my code is in
@@ -28,7 +30,7 @@ each language, as a ring you can spin (see "The data branch" below).
 
 ## How it's built
 
-Three files and no build step:
+The landing page is three files and no build step:
 
 - `index.html` holds the content. The app cards are plain `<article>` blocks
   in the `#apps` section; add, edit or remove them there.
@@ -50,13 +52,14 @@ below.
 repository: `index.html`, a `page.css` that adds to the shared `style.css`,
 the icon and the DMG. It has no scripts.
 
-To publish a new version, build the DMG there with `./build.sh --release` on
-the version's tag, then here, in one pull request:
+To publish a new version, run `./publish.sh` on the version's tag in the app's
+repository. It builds the DMG and opens a pull request here that replaces the
+old one and updates the download link, version, size, release date and
+checksum in `menustats/index.html`. Before merging it, edit the rest of the
+page if the version changes what the app does, needs or sends.
 
-1. Replace `menustats/MenuStats-X.Y.Z.dmg` with the new one.
-2. In `menustats/index.html`, update the download link, the version under it
-   and in the Details list, the release date, and the checksum from
-   `shasum -a 256 menustats/*.dmg`.
+To do it by hand, make the same changes in one pull request, with the checksum
+from `shasum -a 256 menustats/*.dmg`.
 
 ### The data branch
 
