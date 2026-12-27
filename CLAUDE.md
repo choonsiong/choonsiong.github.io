@@ -8,12 +8,12 @@ The landing page for app.choonsiong.com, on GitHub Pages. No build step, no
 package manager, no tests, no linter. Every push to `main` runs
 `.github/workflows/pages.yml`, which publishes only the files
 `.github/scripts/site.sh` lists (`index.html`, `style.css`, `main.js`,
-`vendor/`, `menustats/`): **a new file the page needs must be added to `FILES` there**, or
-it will be missing from the live site. Repository files such as this one are
-not published. The workflow does nothing unless the Pages source is "GitHub
-Actions" (Settings → Pages). The custom domain is set in those settings; `CNAME`
-and `.nojekyll` only matter if the source is set back to deploying from the
-branch.
+`vendor/`, `menustats/`): **a new file the page needs must be added to `FILES`
+there**, or it will be missing from the live site. Repository files such as
+this one are not published. The workflow does nothing unless the Pages source
+is "GitHub Actions" (Settings → Pages). The custom domain is set in those
+settings; `CNAME` and `.nojekyll` only matter if the source is set back to
+deploying from the branch.
 
 ## Commands
 
@@ -41,7 +41,8 @@ changed, at desktop width and a phone width.
 
 ## Architecture
 
-Three source files, each with one job, plus vendored dependencies:
+Three source files for the landing page, each with one job, plus vendored
+dependencies and a page for one app:
 
 - `index.html` is all the content. Sections are numbered in their `.kicker`
   (01 Apps, 02 Activity, 03 Stack, 04 About); insert a section and renumber
@@ -86,15 +87,18 @@ Three source files, each with one job, plus vendored dependencies:
   while the section is on screen and follows the same `stack` state as the
   list. Without WebGL the list shows a thin segmented bar (`.stack-strip`)
   instead.
-
 - `menustats/` is the download page for the MenuStats Mac app, with the
   notarized DMG it offers. It uses `../style.css` for the theme and
   `page.css` for what only it needs, so a change to a shared class affects
   both pages. It loads no JavaScript and its Content Security Policy allows
-  none: don't use `.reveal` there, because nothing would reveal it. The DMG
-  comes from the private `menustats` repository (`./build.sh --release`), and
-  every build has a different checksum, even of the same version. Copy the
-  file and its checksum together; README.md has the steps.
+  none: don't use `.reveal` there, because nothing would reveal it. New
+  versions come from `publish.sh` in the private `menustats` repository, which
+  opens a pull request here on an `enhance/menustats-X.Y.Z` branch. It finds
+  the download link, the version line under it, and the Version, Released and
+  SHA-256 rows by their exact markup, and stops if one is missing: **if you
+  change those lines, change `publish.sh` to match.** Every build has a
+  different checksum, even of the same version, so the DMG and its checksum
+  always change together.
 
 ### The data branch
 
