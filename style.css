@@ -669,6 +669,7 @@ body.no-webgl .stack-strip { display: flex; }
 .grid .card:nth-child(4) { transition-delay: 0.24s; }
 .grid .card:nth-child(5) { transition-delay: 0.32s; }
 .grid .card:nth-child(6) { transition-delay: 0.40s; }
+.grid .card:nth-child(7) { transition-delay: 0.48s; }
 
 /* ---------- Responsive ---------- */
 @media (max-width: 900px) {

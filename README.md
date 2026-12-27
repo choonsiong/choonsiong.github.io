@@ -1,6 +1,6 @@
 # app.choonsiong.com
 
-The landing page for the web apps I build and run, served from GitHub Pages
+The landing page for the apps I build and run, served from GitHub Pages
 at <https://app.choonsiong.com>.
 
 ## What's on it
@@ -14,10 +14,13 @@ The page lists each app with a short description and a link to where it runs:
 | Tasks | <https://tasks.choonsiong.com> | private |
 | Spending | <https://spending.choonsiong.com> | private |
 | Docs | <https://docs.choonsiong.com> | private |
+| MenuStats | <https://app.choonsiong.com/menustats/> | private |
 
 HideIt is a static site published to this same Pages host from its own
-repository, which is why it lives under `/hideit/`. The other four are
-self-hosted services and only link out from here.
+repository, which is why it lives under `/hideit/`. MenuStats is a Mac app:
+its download page and the DMG itself are in `menustats/` here (see "The
+MenuStats page" below). The other four are self-hosted services and only link
+out from here.
 
 Below the apps, an Activity section shows my GitHub contribution calendar
 for the last year, and a Stack section shows how much of my code is in
@@ -40,6 +43,20 @@ package) and the Inter and Space Grotesk fonts are kept in `vendor/` rather
 than fetched from a CDN. A Content Security Policy in `index.html` holds the
 page to that, allowing only GitHub as a second host, for the data files
 below.
+
+### The MenuStats page
+
+`menustats/` is the download page for a Mac app whose source is in its own
+repository: `index.html`, a `page.css` that adds to the shared `style.css`,
+the icon and the DMG. It has no scripts.
+
+To publish a new version, build the DMG there with `./build.sh --release` on
+the version's tag, then here, in one pull request:
+
+1. Replace `menustats/MenuStats-X.Y.Z.dmg` with the new one.
+2. In `menustats/index.html`, update the download link, the version under it
+   and in the Details list, the release date, and the checksum from
+   `shasum -a 256 menustats/*.dmg`.
 
 ### The data branch
 

@@ -1,0 +1,46 @@
+/* What the MenuStats page adds to ../style.css, whose tokens it uses. */
+
+.app-hero { min-height: auto; padding-top: 150px; padding-bottom: 40px; }
+.app-hero h1 { font-size: clamp(44px, 7vw, 84px); }
+.app-icon { display: block; margin: 0 0 24px -8px; }
+.app-section { padding-top: clamp(48px, 7vw, 80px); padding-bottom: clamp(48px, 7vw, 80px); }
+/* The nav is fixed, so a linked section needs room above its heading. */
+.app-section[id] { scroll-margin-top: 24px; }
+
+.menubar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+  width: fit-content;
+  margin: 32px 0 0;
+  padding: 9px 16px;
+  border: 1px solid var(--line-strong);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.05);
+  font-size: 14px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+.menubar b { color: var(--muted); font-weight: 500; }
+
+.app-hero .cta-row { margin-top: 32px; }
+.download-note { margin: 16px 0 0; color: var(--muted); font-size: 14px; }
+
+.app-section .card p { margin-bottom: 0; }
+
+.steps { max-width: 680px; margin: 0; padding-left: 1.3em; font-size: 17px; color: var(--muted); }
+.steps li { padding-left: 8px; }
+.steps li + li { margin-top: 14px; }
+.steps li::marker { color: var(--accent); font-family: var(--font-display); font-weight: 700; }
+.steps strong, .about-text strong { color: var(--text); font-weight: 600; }
+.aside { max-width: 680px; margin: 28px 0 0; color: var(--muted); font-size: 15px; }
+
+code { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 0.88em; }
+.about-text code { color: var(--text); }
+.stack .checksum { display: block; }
+.checksum code { display: block; margin-top: 6px; overflow-wrap: anywhere; line-height: 1.5; }
+
+@media (max-width: 600px) {
+  .app-hero { padding-top: 110px; }
+  .menubar { gap: 4px 12px; padding: 8px 12px; font-size: 12.5px; }
+}

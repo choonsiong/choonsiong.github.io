@@ -13,7 +13,7 @@
 #   .github/scripts/site.sh /tmp/site && python3 -m http.server --bind 127.0.0.1 -d /tmp/site
 set -euo pipefail
 
-FILES=(index.html style.css main.js vendor)
+FILES=(index.html style.css main.js vendor menustats)
 
 out=${1:?usage: site.sh <output directory>}
 if [ -e "$out" ]; then
