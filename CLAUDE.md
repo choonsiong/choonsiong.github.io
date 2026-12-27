@@ -8,7 +8,7 @@ The landing page for app.choonsiong.com, on GitHub Pages. No build step, no
 package manager, no tests, no linter. Every push to `main` runs
 `.github/workflows/pages.yml`, which publishes only the files
 `.github/scripts/site.sh` lists (`index.html`, `style.css`, `main.js`,
-`vendor/`): **a new file the page needs must be added to `FILES` there**, or
+`vendor/`, `menustats/`): **a new file the page needs must be added to `FILES` there**, or
 it will be missing from the live site. Repository files such as this one are
 not published. The workflow does nothing unless the Pages source is "GitHub
 Actions" (Settings → Pages). The custom domain is set in those settings; `CNAME`
@@ -86,6 +86,15 @@ Three source files, each with one job, plus vendored dependencies:
   while the section is on screen and follows the same `stack` state as the
   list. Without WebGL the list shows a thin segmented bar (`.stack-strip`)
   instead.
+
+- `menustats/` is the download page for the MenuStats Mac app, with the
+  notarized DMG it offers. It uses `../style.css` for the theme and
+  `page.css` for what only it needs, so a change to a shared class affects
+  both pages. It loads no JavaScript and its Content Security Policy allows
+  none: don't use `.reveal` there, because nothing would reveal it. The DMG
+  comes from the private `menustats` repository (`./build.sh --release`), and
+  every build has a different checksum, even of the same version. Copy the
+  file and its checksum together; README.md has the steps.
 
 ### The data branch
 
