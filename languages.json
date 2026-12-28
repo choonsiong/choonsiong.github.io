@@ -1,7 +1,7 @@
 {
   "login": "choonsiong",
   "repos": 118,
-  "total": 44946454,
+  "total": 44998184,
   "languages": [
     {
       "name": "Java",
@@ -18,7 +18,7 @@
     {
       "name": "HTML",
       "color": "#e34c26",
-      "bytes": 6427498,
+      "bytes": 6435578,
       "repos": 51
     },
     {
@@ -36,7 +36,7 @@
     {
       "name": "CSS",
       "color": "#663399",
-      "bytes": 2408631,
+      "bytes": 2410509,
       "repos": 38
     },
     {
@@ -52,21 +52,21 @@
       "repos": 40
     },
     {
+      "name": "Swift",
+      "color": "#F05138",
+      "bytes": 1381255,
+      "repos": 6
+    },
+    {
       "name": "Jinja",
       "color": "#a52a22",
       "bytes": 1376816,
       "repos": 5
     },
     {
-      "name": "Swift",
-      "color": "#F05138",
-      "bytes": 1350897,
-      "repos": 6
-    },
-    {
       "name": "Shell",
       "color": "#89e051",
-      "bytes": 699124,
+      "bytes": 710562,
       "repos": 41
     },
     {
@@ -96,7 +96,7 @@
     {
       "name": "Makefile",
       "color": "#427819",
-      "bytes": 79552,
+      "bytes": 79528,
       "repos": 44
     },
     {
