@@ -1,7 +1,7 @@
 {
   "login": "choonsiong",
   "repos": 118,
-  "total": 45272726,
+  "total": 45353573,
   "languages": [
     {
       "name": "Java",
@@ -48,7 +48,7 @@
     {
       "name": "Swift",
       "color": "#F05138",
-      "bytes": 1654399,
+      "bytes": 1735246,
       "repos": 6
     },
     {
