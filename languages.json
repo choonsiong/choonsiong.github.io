@@ -1,7 +1,7 @@
 {
   "login": "choonsiong",
   "repos": 118,
-  "total": 45353573,
+  "total": 45473387,
   "languages": [
     {
       "name": "Java",
@@ -18,14 +18,14 @@
     {
       "name": "HTML",
       "color": "#e34c26",
-      "bytes": 6436033,
+      "bytes": 6439884,
       "repos": 51
     },
     {
       "name": "Python",
       "color": "#3572A5",
-      "bytes": 2627255,
-      "repos": 23
+      "bytes": 2631672,
+      "repos": 24
     },
     {
       "name": "TypeScript",
@@ -36,7 +36,7 @@
     {
       "name": "CSS",
       "color": "#663399",
-      "bytes": 2410509,
+      "bytes": 2410696,
       "repos": 38
     },
     {
@@ -48,7 +48,7 @@
     {
       "name": "Swift",
       "color": "#F05138",
-      "bytes": 1735246,
+      "bytes": 1843328,
       "repos": 6
     },
     {
@@ -66,7 +66,7 @@
     {
       "name": "Shell",
       "color": "#89e051",
-      "bytes": 710562,
+      "bytes": 711757,
       "repos": 41
     },
     {
@@ -88,16 +88,16 @@
       "repos": 3
     },
     {
+      "name": "Makefile",
+      "color": "#427819",
+      "bytes": 82553,
+      "repos": 44
+    },
+    {
       "name": "C",
       "color": "#555555",
       "bytes": 81630,
       "repos": 7
-    },
-    {
-      "name": "Makefile",
-      "color": "#427819",
-      "bytes": 80471,
-      "repos": 44
     },
     {
       "name": "HCL",
