@@ -1,7 +1,7 @@
 {
   "login": "choonsiong",
-  "repos": 118,
-  "total": 45473387,
+  "repos": 119,
+  "total": 45539835,
   "languages": [
     {
       "name": "Java",
@@ -12,7 +12,7 @@
     {
       "name": "Go",
       "color": "#00ADD8",
-      "bytes": 6619954,
+      "bytes": 6640971,
       "repos": 53
     },
     {
@@ -30,7 +30,7 @@
     {
       "name": "TypeScript",
       "color": "#3178c6",
-      "bytes": 2622623,
+      "bytes": 2622806,
       "repos": 17
     },
     {
@@ -42,7 +42,7 @@
     {
       "name": "Vue",
       "color": "#41b883",
-      "bytes": 2220955,
+      "bytes": 2222358,
       "repos": 8
     },
     {
@@ -66,8 +66,8 @@
     {
       "name": "Shell",
       "color": "#89e051",
-      "bytes": 711757,
-      "repos": 41
+      "bytes": 751321,
+      "repos": 42
     },
     {
       "name": "Go Template",
@@ -78,7 +78,7 @@
     {
       "name": "PLpgSQL",
       "color": "#336790",
-      "bytes": 152185,
+      "bytes": 152480,
       "repos": 5
     },
     {
@@ -90,7 +90,7 @@
     {
       "name": "Makefile",
       "color": "#427819",
-      "bytes": 82553,
+      "bytes": 84440,
       "repos": 44
     },
     {
@@ -114,8 +114,8 @@
     {
       "name": "Dockerfile",
       "color": "#384d54",
-      "bytes": 53063,
-      "repos": 24
+      "bytes": 55162,
+      "repos": 25
     },
     {
       "name": "Ruby",
